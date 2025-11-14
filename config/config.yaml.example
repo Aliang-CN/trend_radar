@@ -1,0 +1,67 @@
+# AI短剧舆情监控系统配置文件示例
+# 复制此文件为 config.yaml 并填写实际配置
+
+# 运行模式: daily(每日汇总) / current(当前榜单) / incremental(增量监控)
+mode: daily
+
+# 推送时间窗口（24小时制）
+push_time_window:
+  enabled: true
+  start_hour: 8
+  end_hour: 22
+
+# 通知渠道配置
+notifications:
+  # 企业微信
+  wechat:
+    enabled: false
+    webhook_url: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY"
+  
+  # 飞书
+  feishu:
+    enabled: false
+    webhook_url: "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_KEY"
+  
+  # 钉钉
+  dingtalk:
+    enabled: false
+    webhook_url: "https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN"
+    secret: "YOUR_SECRET"
+  
+  # Telegram
+  telegram:
+    enabled: false
+    bot_token: "YOUR_BOT_TOKEN"
+    chat_id: "YOUR_CHAT_ID"
+  
+  # 邮件
+  email:
+    enabled: false
+    smtp_server: "smtp.qq.com"
+    smtp_port: 587
+    sender_email: "your_email@qq.com"
+    sender_password: "your_password"
+    receiver_emails: ["receiver@example.com"]
+
+# 爬虫配置
+crawlers:
+  request_interval: 2
+  request_timeout: 30
+  retry_times: 3
+  use_fake_useragent: true
+
+# 分析配置
+analysis:
+  weights:
+    rank: 0.6
+    frequency: 0.3
+    heat: 0.1
+  min_heat_threshold: 10
+  max_results: 50
+
+# 输出配置
+output:
+  directory: "output"
+  generate_html: true
+  html_template: "reports/template.html"
+
